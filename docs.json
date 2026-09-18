@@ -1,72 +1,121 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "IDEAZES POS AI - Documentation",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#059669",
+    "light": "#10B981",
+    "dark": "#047857"
   },
-  "favicon": "/favicon.svg",
+  "favicon": {
+    "light": "/images/ideazes-pos-ai-favicon-light.svg",
+    "dark": "/images/ideazes-pos-ai-favicon-dark.svg"
+  },
+  "logo": {
+    "light": "/images/ideazes-pos-ai-horizontal-logo-246-64.svg",
+    "dark": "/images/ideazes-pos-ai-horizontal-logo-246-64.svg",
+    "href": "https://site.ideazes.com"
+  },
   "navigation": {
     "pages": [
       {
         "group": "Getting Started",
         "pages": [
-          "index",
-          "quickstart"
+          "site-app/getting-started/overview",
+          "site-app/getting-started/quickstart",
+          "site-app/getting-started/setup-outlet"
+        ]
+      },
+      {
+        "group": "Site",
+        "pages": [
+          "site-app/overview",
+          "site-app/customer-portal"
+        ]
+      },
+      {
+        "group": "POS App",
+        "pages": [
+          "pos-app/overview",
+          "pos-app/dashboard",
+          "pos-app/taking-orders",
+          "pos-app/order-management",
+          "pos-app/kitchen-kds",
+          "pos-app/tables",
+          "pos-app/order-history",
+          "pos-app/menu-management",
+          "pos-app/inventory",
+          "pos-app/promotions",
+          "pos-app/loyalty-vouchers",
+          "pos-app/reports",
+          "pos-app/ai-tools",
+          "pos-app/ai-chatbot",
+          "pos-app/ai-agent",
+          "pos-app/ai-connectors",
+          "pos-app/delivery-management",
+          "pos-app/staff-outlets",
+          "pos-app/settings",
+          "pos-app/receipt-printing",
+          "billing/payment-methods"
+        ]
+      },
+      {
+        "group": "Customer App",
+        "pages": [
+          "order-app/overview",
+          "order-app/install",
+          "order-app/ordering",
+          "order-app/features"
+        ]
+      },
+      {
+        "group": "Delivery App",
+        "pages": [
+          "delivery-app/overview",
+          "delivery-app/install",
+          "delivery-app/ordering",
+          "delivery-app/tracking"
+        ]
+      },
+      {
+        "group": "Billing & Subscription",
+        "pages": [
+          "billing/plans",
+          "billing/subscription",
+          "billing/plan-features"
+        ]
+      },
+      {
+        "group": "API",
+        "pages": [
+          "billing/api-reference"
+        ]
+      },
+      {
+        "group": "Troubleshooting",
+        "pages": [
+          "troubleshooting/common-issues",
+          "troubleshooting/faqs",
+          "access-control/overview"
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    ]
   },
   "navbar": {
     "links": [
       {
+        "label": "Dashboard",
+        "href": "https://app.ideazes.com"
+      },
+      {
         "label": "Support",
-        "href": "mailto:hi@mintlify.com"
+        "href": "mailto:support@ideazes.com"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "label": "Try Free",
+      "href": "https://site.ideazes.com"
     }
   }
 }
