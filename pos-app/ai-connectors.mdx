@@ -25,7 +25,7 @@ The AI Manager is a **manager and admin** feature. Your plan needs the `AI Agent
 
 You need three things.
 
-- An **admin** account on your restaurant. Creating a token is an admin action.
+- An **admin** account on your restaurant. Creating a token is an admin action, and it is done in the POS.
 - Your plan needs the `AI Agent` feature.
 - The address of your POS installation — for example `https://app.ideazes.com`. Every path below is relative to it.
 
@@ -33,16 +33,20 @@ You need three things.
 
 The token is the credential your runtime presents. It is shown **once** and cannot be read back, because we store only its SHA-256 hash.
 
-From your admin session, call the token route:
+**You create it in the POS**, like any other setting of your restaurant. It takes a moment, and it needs no technical knowledge:
 
-```bash
-curl -X POST https://app.ideazes.com/api/ai/connectors/token \
-  -H "Content-Type: application/json" \
-  -b "session=<your session cookie>" \
-  -d '{"scope": "read", "name": "n8n runtime"}'
-```
+1. Open the **AI Manager** in your POS.
+2. Go to the **Connections** section.
+3. Under **Create a token**, choose a scope, give the token a name — so you can tell it apart later — and press **Create token**.
+4. The token appears in a panel. **Copy it into your runtime's configuration now.** It is never shown again.
 
-The answer carries the token and says so:
+If you lose it, create another one. The **Connections** section lists every token you have made, shows which ones still work, and lets you revoke one you no longer use.
+
+<Note>
+The screen is the supported way to mint a token. It is the only place the token is ever revealed, and it is the only place the secret is handed to you — which is exactly why the guide below starts there and not in a terminal.
+</Note>
+
+What comes back when a token is created carries the secret, a prefix you can recognise it by, and the scope it was given:
 
 ```json
 {
@@ -55,8 +59,6 @@ The answer carries the token and says so:
   "note": "Copy this token into the runtime's configuration now. It is not stored in readable form and it cannot be shown again."
 }
 ```
-
-Copy the token into your runtime's configuration now. If you lose it, create another one.
 
 ### The scope ladder
 
@@ -74,7 +76,11 @@ The scope decides how much the token may reach.
 
 A token without `outlet_id` sees every branch of your restaurant. A token with one sees only that branch, and its daily allowance is counted for that branch.
 
-A token may also carry an expiry date. Once it passes, the token is refused like any other unknown one. ## Step 2 — Read your connector settings
+A token may also carry an expiry date. Once it passes, the token is refused like any other unknown one.
+
+To see what you have, or to take a token back, use the **Connections** section of the AI Manager. It lists every token your restaurant has ever made, with its prefix and its state — **active**, **revoked** or **expired** — and a revoked token is kept in the list on purpose: it is the record of a credential that used to exist. Revoking one is a single click, and it takes effect immediately.
+
+## Step 2 — Read your connector settings
 
 The setup route answers from your live configuration, so it cannot drift from the code. It is a read, and it hands out no secret.
 
@@ -265,8 +271,8 @@ The body says which order and what happened. It carries **no money and no person
 {
   "event_id": "…",
   "event_type": "stock.low",
-  "customer_id": 1,
-  "outlet_id": 2,
+  "customer_id": "<your tenant id>",
+  "outlet_id": "<your branch id>",
   "payload": { "ingredient": "Coconut milk" },
   "occurred_at": "2026-11-20T08:14:00"
 }
@@ -351,7 +357,7 @@ curl -X POST https://app.ideazes.com/api/ai/events/subscriptions \
     "channel": "telegram",
     "runtime": "telegram_bridge",
     "endpoint": "https://your-bridge.example/telegram",
-    "chat_id": "-1001234567890",
+    "chat_id": "<your chat id>",
     "bot_token_ref": "your-secret-store/telegram-bot-token"
   }'
 ```
